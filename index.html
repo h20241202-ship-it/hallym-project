@@ -1714,10 +1714,44 @@ tr[data-space]{cursor:pointer}tr[data-space]:hover td{background:rgba(0,0,0,.04)
 @keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes pfade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.side,.info,.ctrl,.sitenav,.legend{animation:none}}
-@media (max-width: 1100px){.sitenav{position:static;transform:none;order:0;overflow-x:auto;justify-content:flex-start}}</style><div class="app">
+@media (max-width: 1100px){.sitenav{position:static;transform:none;order:0;overflow-x:auto;justify-content:flex-start}}
+/* ===== 휴대폰(760px 이하) 전용: 지도는 화면 전체, 메뉴는 위, 데이터·자세히는 아래 시트 (PC·태블릿은 그대로) ===== */
+.mtabs{display:none}
+@media (max-width: 760px){
+.app{position:fixed;inset:0;height:100%;min-height:0;padding:0;display:block;overflow:hidden;--sh:42%}
+.app.big{--sh:78%}
+.app.mini{--sh:0px}
+#map{position:absolute;inset:0;height:auto;border-radius:0}
+#labels{display:block}
+.sitenav{position:absolute;z-index:8;top:8px;left:8px;right:8px;transform:none;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding:3px}
+.sitenav::-webkit-scrollbar{display:none}
+.sitenav svg{display:none}
+.sitenav a,.sitenav span{padding:7px 9px;font-size:12.5px;flex:none}
+.hourbar{position:absolute;z-index:6;top:56px;left:8px;right:8px;transform:none;width:auto;padding:10px 10px 8px}
+.legend{display:none}
+.ctrl{position:absolute;right:10px;top:auto;bottom:calc(var(--sh) + 58px);transition:bottom .25s ease}
+.panel.side,.panel.info{position:absolute;left:0;right:0;top:auto;bottom:0;width:auto;height:var(--sh);max-height:none;border-radius:0;border-left:0;border-right:0;border-bottom:0;box-shadow:none;animation:none;transition:height .25s ease}
+.panel.side{display:flex;overflow:auto}
+.side .brand{display:none}
+.side .list{flex:none;overflow:visible}
+.side .region{margin:10px 12px 4px}
+.panel.info{padding:14px 16px 24px}
+.app[data-tab="data"] .panel.info,.app:not([data-tab="data"]) .panel.side{display:none}
+.app.mini .panel.side,.app.mini .panel.info{display:none}
+.mtabs{display:flex;position:absolute;z-index:7;left:0;right:0;bottom:var(--sh);height:48px;align-items:center;gap:6px;padding:0 10px;background:var(--pa);border-radius:16px 16px 0 0;border:1px solid rgba(0,0,0,.18);border-bottom:1px solid var(--rule);box-shadow:0 -8px 24px rgba(0,0,0,.3);transition:bottom .25s ease}
+.mtabs::before{content:'';position:absolute;top:5px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(28,29,31,.22)}
+.mtabs button{height:32px;margin-top:6px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:var(--ink2);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.mtabs button.on{background:var(--ink);color:var(--amb)}
+.mtabs .sz{margin-left:auto;width:36px;padding:0;display:grid;place-items:center;background:var(--pa2);color:var(--ink)}
+.mtabs .sz svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.app.big .mtabs .sz svg{transform:rotate(180deg)}
+.app.mini .mtabs .sz{display:none}
+.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{bottom:calc(var(--sh) + 48px)}
+}</style><div class="app">
 <div id="map" aria-label="3D 데이터 지도"></div>
 <div id="labels" aria-hidden="true"></div>
 <nav class="sitenav" aria-label="사이트 메뉴"><span class="cur" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4z"/><path d="M9 4v13M15 6.5v13"/></svg>데이터 지도</span><a href="#/app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>앱 소개</a><a href="#/trend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg>트렌드 추천</a><a href="#/data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>왜 강원이어라인가</a><a href="#/eval"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5"/><path d="M16 8h5M16 12h5M16 16h3"/></svg>고객 평가</a><a href="#/files"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5V18a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5V9a1.5 1.5 0 0 0-1.5-1.5h-7L10 5H5a1.5 1.5 0 0 0-1.5 1.5z"/><path d="M12 10.5v6m0 0-2.5-2.5m2.5 2.5 2.5-2.5"/></svg>자료실</a><a class="ext" href="https://gangwonieora-app.vercel.app/" target="_blank" rel="noopener">앱 바로가기 ↗</a></nav>
+<div class="mtabs" role="tablist" aria-label="지도 정보"><button type="button" data-t="data" class="on">데이터 고르기</button><button type="button" data-t="info">자세히 보기</button><button type="button" class="sz" aria-label="정보 창 크게·작게"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button></div>
 
 <nav class="panel side" aria-label="데이터 레이어">
 <div class="brand"><span class="mark" aria-hidden="true"></span><div><b>강원이어라</b><span>원도심 데이터 지도</span></div></div>
@@ -2774,13 +2808,37 @@ R.getElementById('rot').onclick=function(){ map.easeTo({bearing:map.getBearing()
 R.getElementById('home').onclick=function(){ focus(state.sel); };
 renderList(); renderDetail(); renderLegend();
 
-return { resize: function(){ if (map) map.resize(); } };
+return { resize: function(){ if (map) map.resize(); }, getMap: function(){ return map; } };
+}
+// 휴대폰(760px 이하) 전용: 아래 시트 탭(데이터 고르기 / 자세히 보기)과 크기 조절, 지도 가운데를 시트 위로
+function __mapMobile(R, api){
+  var app = R.querySelector('.app'), tabs = R.querySelector('.mtabs'), mq = window.matchMedia('(max-width: 760px)');
+  if (!app || !tabs) return;
+  app.setAttribute('data-tab', 'data');
+  function pad(){ var m = api && api.getMap && api.getMap(); if (!m) return;
+    var h = 0;
+    if (mq.matches) { var pn = R.querySelector('.panel.' + (app.getAttribute('data-tab') === 'info' ? 'info' : 'side')); h = (app.classList.contains('mini') ? 0 : pn.offsetHeight) + 48; }
+    m.setPadding({ top: mq.matches ? 50 : 0, bottom: h, left: 0, right: 0 }); }
+  function setTab(t){ app.setAttribute('data-tab', t); app.classList.remove('mini');
+    tabs.querySelectorAll('[data-t]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-t') === t); }); setTimeout(pad, 280); }
+  tabs.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return;
+    if (b.classList.contains('sz')) { app.classList.toggle('big'); setTimeout(pad, 280); return; }
+    var t = b.getAttribute('data-t');
+    if (app.getAttribute('data-tab') === t && !app.classList.contains('mini')) { app.classList.add('mini'); app.classList.remove('big'); tabs.querySelectorAll('[data-t]').forEach(function(x){ x.classList.remove('on'); }); setTimeout(pad, 280); }
+    else setTab(t); });
+  // 데이터 이름을 누르거나 지도의 건물·가격표를 누르면 '자세히 보기'로 넘어감 (체크박스·지역 버튼·시트 안 누름은 그대로)
+  var lastTap = 0, tapOnSheet = false;
+  R.addEventListener('pointerdown', function(e){ lastTap = Date.now(); tapOnSheet = !!e.target.closest('.panel.info, .mtabs, input, .region, .sitenav, .ctrl, .hourbar'); }, true);
+  new MutationObserver(function(){ if (mq.matches && Date.now() - lastTap < 1200 && !tapOnSheet && app.getAttribute('data-tab') !== 'info') setTab('info'); })
+    .observe(R.getElementById('detail'), { childList: true });
+  if (mq.addEventListener) mq.addEventListener('change', pad);
+  var tries = 0, iv = setInterval(function(){ if ((api.getMap && api.getMap()) || ++tries > 40) { clearInterval(iv); pad(); } }, 250);
 }
 // 메인 화면에 처음 들어올 때 한 번만 지도를 만들고, 다시 오면 크기만 맞춤
 window.__mapApp = { R: null, api: null, show: function(){
   var host = document.getElementById("mapapp");
   host.hidden = false;
-  if (!this.R) { this.R = host.attachShadow({ mode: "open" }); this.R.innerHTML = document.getElementById("map-tpl").innerHTML; this.api = __mapMain(this.R); }
+  if (!this.R) { this.R = host.attachShadow({ mode: "open" }); this.R.innerHTML = document.getElementById("map-tpl").innerHTML; this.api = __mapMain(this.R); __mapMobile(this.R, this.api); }
   else if (this.api) this.api.resize();
 }, hide: function(){ document.getElementById("mapapp").hidden = true; } };
 </script>
