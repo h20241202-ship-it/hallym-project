@@ -2598,6 +2598,7 @@ function select(id){
 function focus(id){
   if (!map) return;
   var p = state.view==='3d', pad = PAD();
+  if (id==='uni' && state.r==='wj') return;
   if (id==='uni') return map.easeTo({center:[127.7375,37.8715], zoom:13.75, pitch:p?40:0, bearing:-10, duration:1400, padding:pad});
   if (id==='walk') { var wc = state.r==='cc' ? [127.7265,37.8785] : [127.9468,37.3488]; return map.easeTo({center:wc, zoom:16, pitch:p?45:0, bearing:-20, duration:1400, padding:pad}); }
   if (id==='flow') { var fc = state.r==='cc' ? [127.7265,37.8785] : [127.9468,37.3488]; return map.easeTo({center:fc, zoom:15.5, pitch:p?45:0, bearing:-20, duration:1400, padding:pad}); }
@@ -2772,6 +2773,10 @@ function renderDetail(){
         '<div class="src">국토교통부 GIS건물통합정보 (브이월드 다운로드, '+GIS.file.slice(-8,-4)+'.'+GIS.file.slice(-4,-2)+'.'+GIS.file.slice(-2)+' 기준). 반경 밖 건물은 그리지 않음.</div>'
       : '<p style="margin-top:12px">오픈스트리트맵의 건물 모양과 높이로 세운 건물이에요. 높이 정보가 없는 건물은 6m로 세웠어요.</p>'+
         '<div class="src">© OpenStreetMap 기여자 · OpenMapTiles · OpenFreeMap.</div>');
+  } else if (id==='uni' && state.r==='wj') {
+    h = head('사람 · 이동','대학과 명동 거리')+
+      '<p style="margin-top:12px">이 자료는 <b>춘천 명동</b>만 있어요. 춘천 대학 세 곳(한림대·강원대·춘천교대)에서 명동까지의 직선거리예요.</p>'+
+      '<div class="insight">원주 중앙동 근처 대학(상지대·연세대 미래캠퍼스 등)과의 거리는 아직 정리하지 않았어요. 왼쪽 위에서 <b>춘천 명동</b>으로 바꾸면 볼 수 있어요.</div>';
   } else if (id==='uni') {
     h = head('사람 · 이동','대학과 명동 거리')+
       '<p style="margin-top:12px">춘천 대학 세 곳에서 명동까지의 직선거리예요.</p>'+
@@ -2782,7 +2787,7 @@ function renderDetail(){
   } else if (id==='flow') {
     h = flowDetail();
   }
-  h += '<button type="button" class="go" id="goBtn">이 위치로 이동</button>';
+  if (!(id==='uni' && state.r==='wj')) h += '<button type="button" class="go" id="goBtn">이 위치로 이동</button>';
   var box=R.getElementById('detail'); box.innerHTML=h;
   var g=R.getElementById('goBtn'); if (g) g.onclick=function(){ if (state.sel==='spaces' && state.space!=null){ var s=SPACES[state.space]; return map.easeTo({center:[s.ll[1],s.ll[0]], zoom:17.2, duration:900, padding:PAD()}); } focus(state.sel); };
   box.querySelectorAll('[data-space]').forEach(function(t){ t.onclick=function(){ selectSpace(+t.dataset.space); }; });
@@ -2791,10 +2796,18 @@ function renderDetail(){
   var f1=R.getElementById('f1'); if (f1) f1.onchange=function(){ state.floor1=f1.checked; refreshStores(); renderDetail(); };  box.querySelectorAll('[data-cat]').forEach(function(b){ b.onclick=function(){ var c=+b.dataset.cat; state.cat = c<0 ? null : c; refreshStores(); renderDetail(); }; });
 }
 
+// 대학과 명동 거리는 춘천 자료뿐: 원주에서는 끄고 비활성, 이름 옆에 '춘천만'
+function uniByRegion(){
+  var u = L_('uni'), wj = state.r === 'wj';
+  u.disabled = wj; u.meta = wj ? '춘천만' : '직선';
+  if (wj && u.on) { u.on = false; applyLayers(); }
+}
+
 // ===================== 버튼 =====================
 R.querySelectorAll('#region button').forEach(function(b){ b.onclick=function(){
   state.r=b.dataset.r; state.space=null; R.querySelectorAll('#region button').forEach(function(x){x.classList.toggle('on',x===b);});
   if (state.sel==='uni' && state.r==='wj') state.sel='vac';
+  uniByRegion();
   renderList(); renderDetail(); renderLegend(); focus(state.sel);
   applyFlow();
 }; });
