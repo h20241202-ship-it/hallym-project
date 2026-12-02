@@ -1,0 +1,19 @@
+{
+ "collected_unique_blog": 8845,
+ "chuncheon_posts": 3600,
+ "in_period": 2825,
+ "ads_removed": 193,
+ "analyzed": 1174,
+ "posts_by_quarter": {
+  "2025Q1": 105,
+  "2025Q2": 112,
+  "2025Q3": 128,
+  "2025Q4": 126,
+  "2026Q1": 168,
+  "2026Q2": 198,
+  "2026Q3": 224,
+  "2026Q4": 113
+ },
+ "postdate_min": "19900101",
+ "postdate_max": "20261123"
+}

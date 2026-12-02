@@ -1,0 +1,138 @@
+{
+    "queries":  [
+                    "춘천 명동",
+                    "명동 카페",
+                    "명동 팝업",
+                    "명동 데이트",
+                    "춘천 명동 맛집",
+                    "명동 닭갈비골목"
+                ],
+    "cafe_unique":  8264,
+    "blog_log":  [
+                     {
+                         "query":  "춘천 명동",
+                         "sort":  "date",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "춘천 명동",
+                         "sort":  "sim",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "명동 카페",
+                         "sort":  "date",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "명동 카페",
+                         "sort":  "sim",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "명동 팝업",
+                         "sort":  "date",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "명동 팝업",
+                         "sort":  "sim",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "명동 데이트",
+                         "sort":  "date",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "명동 데이트",
+                         "sort":  "sim",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "춘천 명동 맛집",
+                         "sort":  "date",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "춘천 명동 맛집",
+                         "sort":  "sim",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "명동 닭갈비골목",
+                         "sort":  "date",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "명동 닭갈비골목",
+                         "sort":  "sim",
+                         "fetched":  1000
+                     }
+                 ],
+    "blog_unique":  8845,
+    "collected_at":  "2026-11-23T16:12:08",
+    "api":  "NAVER API HUB 검색(블로그·카페)",
+    "cafe_log":  [
+                     {
+                         "query":  "춘천 명동",
+                         "sort":  "date",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "춘천 명동",
+                         "sort":  "sim",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "명동 카페",
+                         "sort":  "date",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "명동 카페",
+                         "sort":  "sim",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "명동 팝업",
+                         "sort":  "date",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "명동 팝업",
+                         "sort":  "sim",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "명동 데이트",
+                         "sort":  "date",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "명동 데이트",
+                         "sort":  "sim",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "춘천 명동 맛집",
+                         "sort":  "date",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "춘천 명동 맛집",
+                         "sort":  "sim",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "명동 닭갈비골목",
+                         "sort":  "date",
+                         "fetched":  1000
+                     },
+                     {
+                         "query":  "명동 닭갈비골목",
+                         "sort":  "sim",
+                         "fetched":  1000
+                     }
+                 ]
+}

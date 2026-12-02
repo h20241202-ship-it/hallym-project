@@ -1,0 +1,76 @@
+{
+    "queries":  [
+                    "춘천 명동",
+                    "춘천 명동 닭갈비골목",
+                    "춘천 명동 카페",
+                    "춘천 데이트",
+                    "춘천 가볼만한곳",
+                    "춘천 브라운5번가"
+                ],
+    "videos":  381,
+    "published_after":  "2025-01-01",
+    "search_log":  [
+                       {
+                           "query":  "춘천 명동",
+                           "found":  50,
+                           "order":  "date"
+                       },
+                       {
+                           "query":  "춘천 명동",
+                           "found":  50,
+                           "order":  "relevance"
+                       },
+                       {
+                           "query":  "춘천 명동 닭갈비골목",
+                           "found":  50,
+                           "order":  "date"
+                       },
+                       {
+                           "query":  "춘천 명동 닭갈비골목",
+                           "found":  50,
+                           "order":  "relevance"
+                       },
+                       {
+                           "query":  "춘천 명동 카페",
+                           "found":  50,
+                           "order":  "date"
+                       },
+                       {
+                           "query":  "춘천 명동 카페",
+                           "found":  50,
+                           "order":  "relevance"
+                       },
+                       {
+                           "query":  "춘천 데이트",
+                           "found":  50,
+                           "order":  "date"
+                       },
+                       {
+                           "query":  "춘천 데이트",
+                           "found":  50,
+                           "order":  "relevance"
+                       },
+                       {
+                           "query":  "춘천 가볼만한곳",
+                           "found":  50,
+                           "order":  "date"
+                       },
+                       {
+                           "query":  "춘천 가볼만한곳",
+                           "found":  50,
+                           "order":  "relevance"
+                       },
+                       {
+                           "query":  "춘천 브라운5번가",
+                           "found":  5,
+                           "order":  "date"
+                       },
+                       {
+                           "query":  "춘천 브라운5번가",
+                           "found":  17,
+                           "order":  "relevance"
+                       }
+                   ],
+    "collected_at":  "2026-11-23T21:14:00",
+    "comments":  3558
+}
